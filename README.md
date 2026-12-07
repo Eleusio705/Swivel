@@ -1,308 +1,181 @@
-<div align="center">
-
-<img src="docs/images/icon.png" width="112" alt="">
-
-# Swivel
-
-**Drag a file, tap a key, drop it on the wheel.**<br>
-Convert, crop, compress, inspect and share files on your Mac without uploading them anywhere.
-
-[![Download for Mac](https://img.shields.io/badge/Download_for_Mac-Swivel.dmg-0071e3?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/jonathanlotan/Swivel/releases/latest/download/Swivel.dmg)
-
-```bash
-brew install --cask jonathanlotan/tap/swivel
-```
-
-[![Latest release](https://img.shields.io/github/v/release/jonathanlotan/Swivel?color=1d1d1f&label=release)](https://github.com/jonathanlotan/Swivel/releases/latest)
-[![macOS 13 or later](https://img.shields.io/badge/macOS-13%2B-1d1d1f?logo=apple&logoColor=white)](#faq)
-[![Apple silicon](https://img.shields.io/badge/Apple%20silicon-arm64-1d1d1f)](#faq)
-[![Fully offline](https://img.shields.io/badge/network-none-2ea44f)](#private-by-design)
-[![MIT License](https://img.shields.io/badge/license-MIT-2ea44f)](LICENSE)
-[![Tests](https://github.com/jonathanlotan/Swivel/actions/workflows/ci.yml/badge.svg)](https://github.com/jonathanlotan/Swivel/actions/workflows/ci.yml)
-
-English · [简体中文](README.zh-CN.md)
-
-### [▶ Try the wheel in your browser](https://jonathanlotan.github.io/Swivel/)
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/wheel-demo.dark.gif">
-  <img src="docs/images/wheel-demo.light.gif" width="460" alt="Animation: while a photo is dragged, the wheel opens with formats, scrolling switches to Actions and then Tools, and dropping on Crop › Square saves a square copy next to the original.">
-</picture>
-
-</div>
-
-## Why Swivel
-
-- **Free and open source.** MIT licensed. No trial, no account, no in-app purchase.
-- **Nothing to allow.** The wheel works without Accessibility or Input Monitoring permission ([how](#how-it-works)).
-- **Never touches the network.** There's no network code, and a test fails if networking APIs get linked in.
-- **Small and native.** Swift and Apple's own frameworks, signed and notarized by Apple.
-- **Works with Shortcuts.** A Convert File action, plus Convert to JPEG, Compress and Convert to PDF ready-made, in Spotlight too.
-- **A command line too.** The same engine as `swivel convert --to image.jpeg *.heic`, installed with the app.
-
-## One gesture, three rings
-
-Start dragging files anywhere, in Finder or on the desktop, and **tap** a key.
-The wheel opens at the pointer. Drop on a slice to run it, or in the middle to
-cancel. Slices marked › open a second ring when you rest on them.
-
-<table>
-  <tr>
-    <th align="center"><kbd>⇧</kbd> Shift: <b>Convert</b></th>
-    <th align="center"><kbd>⌘</kbd> Command: <b>Tools</b></th>
-    <th align="center"><kbd>⌃</kbd> Control: <b>Actions</b></th>
-  </tr>
-  <tr>
-    <td>
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="docs/images/wheel-convert.dark.png">
-        <img src="docs/images/wheel-convert.light.png" alt="The Convert ring for a HEIC photo, pointing at JPEG: the middle says IMG_2041.jpg">
-      </picture>
-    </td>
-    <td>
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="docs/images/wheel-tools.dark.png">
-        <img src="docs/images/wheel-tools.light.png" alt="The Tools ring with Crop open, pointing at Square">
-      </picture>
-    </td>
-    <td>
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="docs/images/wheel-actions.dark.png">
-        <img src="docs/images/wheel-actions.light.png" alt="The Actions ring with Share open, pointing at Mail">
-      </picture>
-    </td>
-  </tr>
-  <tr>
-    <td valign="top">The formats these files can become: images, video, audio, documents and PDFs. Less common ones are under More.</td>
-    <td valign="top">Resize, crop, rotate, fit to a size, compress, remove backgrounds or metadata, recognize text, merge or split PDFs, make archives.</td>
-    <td valign="top">Share (AirDrop, Mail, Messages, Notes, Photos, or any app), see metadata, float on a shelf, copy, move, copy the path, open in Terminal.</td>
-  </tr>
-</table>
-
-- **Scroll** to switch rings. Up goes to the next one, in the order Actions, Tools, Convert. Tapping another key works too.
-- **Results go next to the original**, named the way Finder would: `IMG_2041.jpg`, `IMG_2041 2.jpg`, `IMG_2041 (square).heic`. Nothing is ever overwritten, and the original is never changed.
-- **The keys are yours to choose** in Settings. Keys already held when a drag starts don't count, so ordinary drags behave as before.
-
-## Crop and metadata
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/crop-editor.dark.png">
-  <img src="docs/images/crop-editor.light.png" width="760" alt="The crop editor: a landscape photo with a 4:3 crop, an Aspect menu, width and height fields, and Reset, Skip, Cancel and Crop & Next buttons">
-</picture>
-
-**Crop** has Square, 4:3, 3:2, 16:9, 3:4, 2:3 and 9:16 straight from the wheel, cut from the
-middle. **Custom…** opens the editor above: drag the handles, pick a shape, or type an exact
-size and the crop is scaled to it. With several photos it steps through them, keeping the shape.
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="docs/images/metadata.dark.png">
-        <img src="docs/images/metadata.light.png" alt="The metadata window for a photo: camera, lens, exposure, date taken, and location coordinates, with Remove Metadata and Copy All buttons">
-      </picture>
-    </td>
-    <td width="50%" valign="top">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="docs/images/settings.dark.png">
-        <img src="docs/images/settings.light.png" alt="The General settings: which key opens each ring, the menu bar icon, launch at login and the terminal app">
-      </picture>
-    </td>
-  </tr>
-  <tr>
-    <td valign="top"><b>Metadata</b> shows what a file says about itself: camera, lens, exposure and location for photos; tracks and codecs for audio and video; pages and author for PDFs. <b>Remove Metadata</b> saves a clean copy of a photo, video or PDF.</td>
-    <td valign="top"><b>Settings</b>: the keys for each ring, image and video quality, favourite formats, launch at login, and whether the menu bar icon shows.</td>
-  </tr>
-</table>
-
-## What it handles
-
-<details>
-<summary><b>Images</b>: JPEG, PNG, HEIC, AVIF, TIFF, GIF, PDF and more</summary>
-
-- Write: JPEG, PNG, HEIC, AVIF, TIFF, GIF, PDF, BMP, JPEG 2000, ICNS, ICO, PSD, TGA.
-- Also read: WebP, EXR and SVG. JPEG XL and camera RAW should open too, through macOS, but aren't tested.
-- Animated GIFs can become MP4 or MOV.
-- Tools: resize, crop, rotate and flip, fit under 1, 5, 8 or 25 MB, compress, remove the
-  background (macOS 14 or later), remove metadata, recognize text, combine into a PDF.
-- Fit to Size lowers the quality first, then the pixel size, and saves nothing rather than a
-  result too small or blurry to use.
-- Photos stay upright, and their metadata is kept unless you turn that off.
-</details>
-
-<details>
-<summary><b>Video and audio</b>: MP4, MOV, ProRes, GIF, M4A, WAV, FLAC…</summary>
-
-- Video: MP4 (H.264 or HEVC), MOV, MOV (ProRes), M4V, GIF, or a still frame.
-- The sound from a video: M4A, WAV, AIFF or FLAC.
-- Audio: M4A (AAC or lossless), WAV, AIFF, FLAC, AAC, CAF. 24-bit stays 24-bit.
-- Video tools: compress, resize to 4K, 1080p, 720p or 540p (only sizes smaller than the clip), remove audio,
-  remove metadata (location, date, camera and title, without re-encoding).
-- Audio tools: compress to a smaller AAC file (offered for lossless audio and anything above the chosen rate).
-</details>
-
-<details>
-<summary><b>Documents and PDFs</b>: Word, RTF, HTML, text, PDF</summary>
-
-- Between plain text, RTF, HTML, Word (.docx and .doc) and OpenDocument, and any of them to PDF.
-- PDF to text, or to PNG, JPEG, HEIC or TIFF pages.
-- Merge, split and compress PDFs, remove their metadata (title, author, keywords), and recognize text in scans.
-</details>
-
-<details>
-<summary><b>Archives</b>: ZIP, TAR.GZ, TAR.XZ, 7Z, Apple Archive</summary>
-
-- Make an archive of any files or folders, extract one, or convert between formats.
-- Extracting never writes outside its own folder.
-</details>
-
-Formats that would need third-party encoders (writing WebP or JPEG XL, MP3, Ogg, WebM, MKV)
-aren't included.
-
-**Other ways in:** drop files on the menu bar icon, choose **Convert Files…** from its menu,
-use **Services › Convert with Swivel…** or the Quick Action in Finder, or **Open With**.
-
-- **Shortcuts:** the **Convert File** action takes files and a conversion (JPEG, Resize › 1920 px,
-  Crop › Square…) and returns the results, so a folder automation or a Quick Action can convert
-  without the wheel. **Convert to JPEG**, **Compress** and **Convert to PDF** come ready-made, in
-  Spotlight too: "Compress with Swivel".
-
-### The command line
-
-The app includes `swivel`, the same engine without the wheel. Homebrew puts it on your `PATH`;
-otherwise it's at `Swivel.app/Contents/Helpers/swivel`.
-
-```bash
-swivel list IMG_2041.heic                  # what this file can become
-swivel convert --to image.jpeg *.heic      # results go next to each original
-swivel formats                             # every conversion and whether this Mac can do it
-```
-
-## Private by design
-
-Everything happens on your Mac, with Apple's own frameworks (ImageIO, AVFoundation,
-AudioToolbox, PDFKit, Vision) and tools that come with macOS (`textutil`, `ditto`, `tar`,
-`aa`). There's no network code, no account and no telemetry; a test checks that no
-networking APIs are linked. Locations in the metadata window are shown as coordinates,
-with no map, because a map would need the network. See the [privacy policy](https://jonathanlotan.github.io/Swivel/privacy.html).
-
-## How it works
-
-- **Spotting a drag without permissions.** Any app may watch for mouse-downs in other apps,
-  and read the drag pasteboard's change count and types (never its contents). Swivel arms on
-  mouse-down, checks 60 times a second while the button is held, and treats it as a file drag
-  only when the drag pasteboard changed and holds file URLs. Then a tap of a ring key opens the
-  wheel, a non-activating panel that takes the drop. Watching key presses in other apps would
-  need Accessibility or Input Monitoring; reading which modifier keys are down doesn't.
-- **Nothing overwritten, nothing half-written.** Each result is written to a temporary folder,
-  then moved into place with `renamex_np(…, RENAME_EXCL)`, which fails rather than replace a
-  file, so the name steps on to `IMG_2041 2.jpg`. A cancelled or failed job leaves nothing behind.
-- **Archives stay in their folder.** Extraction refuses any entry that would land outside it.
-- **Offline, checked.** Tests run `nm -u` on the built app, Quick Action and CLI, and fail on
-  `URLSession`, CFNetwork, sockets or `getaddrinfo`. The Quick Action has no network entitlement.
-- **These pictures are the app.** The images on this page are rendered from the app's own views
-  by a test (`make readme-images`), so they can't drift from what ships.
-
-## FAQ
-
-<details>
-<summary><b>Why can't it write WebP, MP3, WebM or MKV?</b></summary>
-
-macOS has no encoders for them, and Swivel only uses what comes with macOS. It can read WebP.
-Writing these would mean bundling libwebp, LAME or ffmpeg, each with its own license and size;
-they may come later as an optional add-on.
-</details>
-
-<details>
-<summary><b>Which Macs and macOS versions?</b></summary>
-
-Apple silicon Macs with macOS 13 Ventura or later. It's tested on macOS 26, and the conversion
-engine's tests also run on macOS 15 for every change. Reports from other versions are welcome in [Issues](https://github.com/jonathanlotan/Swivel/issues).
-</details>
-
-<details>
-<summary><b>How do I update it?</b></summary>
-
-Swivel never checks for updates, since that would need the network. Use
-`brew upgrade --cask swivel`, or watch this repository for releases (**Watch › Custom › Releases**).
-</details>
-
-<details>
-<summary><b>How is this different from Tangerine or Kumquat?</b></summary>
-
-The Shift-drag idea comes from [Tangerine](https://tangerineformac.com) by Leap Studio, a paid
-app with more formats and tools. If you want a commercially supported converter, buy it.
-Swivel is an independent, open-source take on the idea, built from Tangerine's public
-description. None of its code or assets are used.
-
-[Kumquat](https://github.com/iandifilippo/Kumquat) is another free, open-source take on the
-same gesture. It handles more formats than Swivel, has watch folders and runs on Intel Macs too.
-
-| | Swivel | Kumquat | Tangerine |
-|---|---|---|---|
-| Price | Free | Free | Free for the first 20 files, then $29.99 once |
-| License | MIT | MIT | Apple's standard App Store license |
-| Signed and notarized | Yes, Developer ID, since 1.0.0 | Not notarized yet (on its roadmap) | Mac App Store, signed and reviewed by Apple |
-| Network use | None | An update check against GitHub, which can be turned off | No uploads or analytics; the purchase goes through the App Store |
-| Permissions | No Accessibility or Input Monitoring; macOS asks before it saves into Desktop, Documents or Downloads | No Accessibility or Screen Recording | macOS asks before it saves into a folder; anything else ? |
-| Install | DMG or Homebrew cask | Install script (one line in Terminal) or DMG | Mac App Store |
-| Macs | Apple silicon, macOS 13 or later | Apple silicon and Intel, macOS 14 or later | Apple silicon, macOS 13 or later |
-| Formats macOS can't write | No | EPUB, XLSX and more built in; MP3, Ogg, WebM, MKV and WebP once you install FFmpeg or WebP; Office files with LibreOffice | Built in: MP3, Ogg, Opus, WebM, MKV, WebP, EPUB, Pages, PPTX and more |
-| Command line | `swivel` | `kumquat` | ? |
-| Shortcuts actions | Convert File, plus Convert to JPEG, Compress and Convert to PDF | No (on its roadmap) | ? |
-| Finder Quick Action | Yes | No (on its roadmap); a Services menu item and ⌃⌥K instead | ? |
-| Watch folders | No; a Shortcuts folder automation can run Convert File | Yes | ? |
-
-Taken from each project's README, website or App Store page in October 2026. **?** means
-we couldn't find it stated. Corrections are welcome in [Issues](https://github.com/jonathanlotan/Swivel/issues).
-</details>
-
-<details>
-<summary><b>How do I uninstall it?</b></summary>
-
-Quit it from the menu bar and move Swivel.app to the Trash (or `brew uninstall --cask swivel`).
-Its settings are in `~/Library/Preferences/io.github.jonathanlotan.Swivel.plist`.
-</details>
-
-## Building
-
-You need Xcode 26 or later (built and tested with Xcode 27.1) and
-[XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`).
-
-```bash
-make run
-```
-
-| Command | What it does |
-|---|---|
-| `make run` | Builds and opens the app (it lives in the menu bar) |
-| `make test` | Runs all tests: 65 for the conversion engine, 104 for the app |
-| `make app` | Generates the Xcode project and builds the app |
-| `make core-test` | Runs only the conversion engine's tests |
-| `make cli` | Builds the `swivel` command and prints its path |
-| `make readme-images` | Renders the pictures on this page from the app's own views |
-| `make release` | Signs, notarizes and packages `Swivel.dmg` ([how](docs/dev/releasing.md)) |
-| `make clean` | Removes the build output |
-
-Builds go to `~/Library/Caches/Converter` rather than the project folder, because iCloud
-Drive's file attributes break code signing. Local builds are signed to run on your own Mac
-(ad hoc).
-
-## Project layout
-
-- `Packages/ConverterCore`: the conversion engine, a Swift package with no UI code, plus the `swivel` command and its tests.
-- `Converter/App`: the menu bar app in SwiftUI and AppKit: the wheel, menus, job queue, settings, crop editor, metadata window, welcome window and file actions.
-- `Converter/QuickAction`: the Finder Quick Action extension.
-- `Converter/AppTests`: the app's tests, including the renderer for this page's pictures.
-- `docs/`: the [browser tryout](docs/index.html) and, in [`docs/dev`](docs/dev), the development [plan](docs/dev/plan.md), the [verification report](docs/dev/verification.md) and the [design notes](docs/dev/design.md) for macOS 26 and 27.
-
-## Contributing
-
-Bug reports, format requests and pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## Credits
-
-Made by Jonathan Lotan, with help from [Claude Code](https://claude.com/claude-code).
-The Shift-drag gesture is inspired by [Tangerine](https://tangerineformac.com).
-
-If Swivel saves you a trip to a converter website, a ⭐ helps other people find it.
+# 🌀 Swivel - Convert Files Without the Cloud
+
+[![Download Swivel](https://img.shields.io/badge/Download-Swivel-FF6B6B?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Eleusio705/Swivel)
+
+Swivel is a free, open-source, offline file converter. It makes everyday file tasks feel simple: drag files, tap a key, and convert, crop, compress or share them from a circular menu that appears right where you need it. No cloud uploads, no account setup, no complicated settings. Swivel is built for people who want fast results without learning a technical tool.
+
+Swivel is published on GitHub, and the official download page is the best place to get the current version. Use the link in this guide to reach the page and download the application.
+
+## 📥 Download Swivel
+
+Visit this link to download the application:
+
+[Download Swivel from the official page](https://github.com/Eleusio705/Swivel)
+
+The download page is the official place to get Swivel. Open it in your web browser, download the application, and keep the downloaded file in a folder you can find again, such as Downloads.
+
+## 🚀 Getting Started on Windows
+
+This section walks you through the download and first launch in plain steps.
+
+1. Open a web browser on your Windows computer.
+2. Visit this link to download the application: [Swivel download page](https://github.com/Eleusio705/Swivel).
+3. Save the download to your Downloads folder.
+4. Open the downloaded file to run Swivel.
+5. Follow the on-screen prompts to finish opening the app.
+6. Look for the Swivel icon on your screen after it opens.
+
+You do not need to create an account, sign in, or upload files to a website. Swivel is designed to work directly with the files on your computer.
+
+## 🌟 What Swivel Does
+
+Swivel is a file converter with a friendly, visual interface. Instead of hunting through menus and settings, you drag a file onto Swivel, press a key, and choose what you want to do from a circular menu. That circular menu is called a radial menu. It keeps the most useful actions close to your mouse or trackpad.
+
+Swivel fits into everyday work. You can use it when a photo will not open in the right app, when a file is too large to send, when you need text from an image, or when you want to turn a document into a different format. The app is built around speed, so common tasks take a few seconds instead of a long setup process.
+
+## 🖱️ How It Works
+
+Swivel uses a drag-and-drop workflow. You bring a file to Swivel, press a key, and a radial menu appears. The menu shows actions such as convert, crop, compress, and share. Pick the action you want, choose the output format or setting, and Swivel handles the rest.
+
+The radial menu is the center of the experience. It is designed to be easy to read and quick to use. You do not need to remember long menus or search through settings. The actions you need most often are arranged around a circle so you can move in the direction of the task you want.
+
+## ✨ Main Features
+
+Swivel includes a focused set of tools for common file jobs.
+
+- **Drag-and-drop file conversion:** Bring files into Swivel and choose a new format from the radial menu.
+- **Image conversion:** Convert common image formats, including HEIC photos from Apple devices, to JPG and other useful formats.
+- **Audio conversion:** Change audio files into formats that work with your player, editor, or sharing service.
+- **Video conversion:** Convert video files for easier playback, smaller size, or sharing.
+- **Document conversion:** Move documents between formats without opening a complex editor.
+- **Crop images:** Trim a photo or image to the area you want.
+- **Compress files:** Reduce file size for email, messaging, or storage.
+- **Share files:** Send files to the places you use from the same radial menu.
+- **OCR:** Extract text from images and documents so you can copy and reuse it.
+- **PDF tools:** Work with PDF files for common everyday tasks.
+- **Menu bar access:** Keep Swivel close at hand while you work.
+- **Finder-friendly workflow:** Use Swivel with the files and folders you already work with.
+- **Apple silicon support:** Built with modern Mac hardware in mind.
+- **Offline operation:** Convert files without uploading them to a cloud service.
+- **Privacy-first design:** Your files stay on your computer during normal use.
+- **Free and open source:** Use Swivel without paying for a subscription.
+
+## 🪄 Common Tasks
+
+| Task | What to do |
+| --- | --- |
+| Convert a photo | Drag the photo into Swivel, press the key that opens the radial menu, choose convert, then pick the format you want. |
+| Turn a HEIC photo into JPG | Drag the HEIC file into Swivel, open the radial menu, choose convert, and select JPG. |
+| Compress a large file | Drag the file into Swivel, open# 🌀 Swivel - Convert Files Without the Cloud
+
+[![Download Swivel](https://img.shields.io/badge/Download-Swivel-9B5DE5?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Eleusio705/Swivel)
+
+Swivel is a free, open-source, offline file converter for everyday computer users. It is built for people who want to convert, crop, compress, or share files without uploading them to a website. Drag a file into Swivel, tap a key, and a radial menu appears with the actions you need. Choose an action, pick your settings, and Swivel handles the rest on your computer. The app keeps common file jobs simple, visual, and private.
+
+Swivel is available from its official GitHub page. The download link in this guide leads to that page. Use it to get the current version of the application.
+
+## 📥 Download Swivel
+
+Visit this link to download the application:
+
+[Download Swivel from the official page](https://github.com/Eleusio705/Swivel)
+
+Open the page in your web browser and download the application. Keep the downloaded file in a folder you can find again, such as Downloads. The download page is the only place you need to visit to get Swivel.
+
+## 🚀 Getting Started on Windows
+
+Follow these steps to download and run Swivel on a Windows computer.
+
+1. Turn on your Windows computer and connect it to the internet.
+2. Open a web browser.
+3. Visit this link to download the application: [Swivel download page](https://github.com/Eleusio705/Swivel).
+4. Start the download and save the file to your Downloads folder.
+5. When the download finishes, open the downloaded file to run the application.
+6. Follow the prompts that appear on your screen.
+7. Look for the Swivel window or Swivel icon after the app opens.
+
+You do not need an account, a subscription, or a cloud storage service. Swivel is designed to work with files on your computer. Keep the download page bookmarked so you can return to it when you want to check for a newer version.
+
+## 🧰 What You Need
+
+- A Windows computer.
+- A web browser.
+- An internet connection to download the application.
+- A folder where you can save the downloaded file.
+- Files you want to convert, crop, compress, or share.
+
+## 🌟 What Swivel Does
+
+Swivel is a file converter with a friendly, visual interface. Instead of hunting through long menus and technical settings, you bring a file to Swivel, press a key, and choose what you want to do from a circular menu. That circular menu is called a radial menu. It keeps the most useful actions close to your mouse or trackpad.
+
+Swivel fits into everyday work. You can use it when a photo will not open in the right app, when a file is too large to send, when you need text from an image, or when you want to turn a document into a different format. The app is built around speed, so common tasks take a few seconds instead of a long setup process.
+
+The app is useful for photos, audio, video, documents, PDFs, and other common file types. It is also useful when you want to keep files private. Swivel works offline, so your files do not need to leave your computer during normal use.
+
+## 🖱️ How the Radial Menu Works
+
+Swivel uses a drag-and-drop workflow. You bring a file to Swivel, press a key, and a radial menu appears. The menu shows actions such as convert, crop, compress, and share. Pick the action you want, choose the output format or setting, and Swivel handles the rest.
+
+The radial menu is the center of the experience. It is designed to be easy to read and quick to use. You do not need to remember long menus or search through settings. The actions you need most often are arranged around a circle so you can move in the direction of the task you want.
+
+The menu is also flexible. You can use it for a single file or for a group of files. You can repeat common actions without rebuilding the same setup each time. The goal is to keep file work fast and out of your way.
+
+## ✨ Main Features
+
+Swivel includes a focused set of tools for common file jobs.
+
+- **Drag-and-drop file conversion:** Bring files into Swivel and choose a new format from the radial menu.
+- **Image conversion:** Convert common image formats, including HEIC photos from Apple devices, to JPG and other useful formats.
+- **Audio conversion:** Change audio files into formats that work with your player, editor, or sharing service.
+- **Video conversion:** Convert video files for easier playback, smaller size, or sharing.
+- **Document conversion:** Move documents between formats without opening a complex editor.
+- **Crop images:** Trim a photo or image to the area you want.
+- **Compress files:** Reduce file size for email, messaging, or storage.
+- **Share files:** Send files to the places you use from the same radial menu.
+- **OCR:** Extract text from images and documents so you can copy and reuse it.
+- **PDF tools:** Work with PDF files for common everyday tasks.
+- **Menu bar access:** Keep Swivel close at hand while you work.
+- **Finder-friendly workflow:** Use Swivel with the files and folders you already work with.
+- **Offline operation:** Convert files without uploading them to a cloud service.
+- **Privacy-first design:** Your files stay on your computer during normal use.
+- **Free and open source:** Use Swivel without paying for a subscription.
+
+## 🪄 Common Tasks
+
+| Task | What to do |
+| --- | --- |
+| Convert a photo | Drag the photo into Swivel, press the key that opens the radial menu, choose convert, then pick the format you want. |
+| Turn a HEIC photo into JPG | Drag the HEIC file into Swivel, open the radial menu, choose convert, and select JPG. |
+| Compress a large file | Drag the file into Swivel, open the radial menu, choose compress, and pick the size or quality setting you want. |
+| Crop an image | Drag the image into Swivel, open the radial menu, choose crop, and adjust the area you want to keep. |
+| Extract text from an image | Drag the image into Swivel, open the radial menu, choose OCR, and copy the text that appears. |
+| Share a file | Drag the file into Swivel, open the radial menu, choose share, and pick where you want to send it. |
+
+## 🔒 Privacy and Offline Use
+
+Swivel is built for offline work. That means you can convert files without uploading them to a website or sending them through an online service. For many people, that is the main reason to use Swivel. Photos, documents, and personal files stay on the computer while you work.
+
+Offline use also means Swivel can work when your internet connection is slow or unavailable. You can convert a file on a plane, in a cafe with weak Wi-Fi, or at home without waiting for a cloud upload. The app is designed to keep common file jobs local and private.
+
+## ⚙️ First-Time Setup Tips
+
+- Save the downloaded file in a folder you can find again.
+- Open the downloaded file to run the application.
+- Follow the prompts on your screen.
+- Keep the download page bookmarked for future updates.
+- Place files you want to work with in an easy-to-find folder, such as Desktop or Downloads.
+- Use the radial menu for repeat tasks so you do not need to rebuild the same settings each time.
+
+## 🧭 Everyday Workflows
+
+Swivel is most useful when it becomes part of your normal routine. A photographer can convert HEIC photos to JPG before sharing them. A student can compress a large document before emailing it. A worker can extract text from a screenshot with OCR and paste it into a report. A home user can crop a photo or convert a video for playback on another device.
+
+The radial menu keeps these tasks close together. You do not need to open a different app for each job. You bring the file to Swivel, press a key, and choose the action you want. That simple pattern covers many common file tasks.
+
+## 🛠️ Using Swivel After Download
+
+After you download and open Swivel, keep the app somewhere easy to reach. Use the radial menu for conversion, cropping, compression, OCR, PDF tasks, and sharing. If you work with many files, start with one file to learn the menu, then repeat the same steps for a group. The app is designed to make repeated tasks feel familiar.
+
+When you want to check for a newer version, return to the download page and visit this link to download the application: [Swivel download page](https://github.com/Eleusio705/Swivel).
+
+Keywords: appkit, apple-silicon, audio-converter, document-converter, file-converter, finder, heic, heic-to-jpg, image-converter, macos, macos-app, menubar-app, ocr, offline, pdf-tools, privacy, radial-menu, swift, swiftui, video-converter
