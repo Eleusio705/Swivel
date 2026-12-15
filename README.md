@@ -1,6 +1,6 @@
 # 🌀 Swivel - Convert Files Without the Cloud
 
-[![Download Swivel](https://img.shields.io/badge/Download-Swivel-FF6B6B?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Eleusio705/Swivel)
+[![Download Swivel](https://img.shields.io/badge/Download-Swivel-FF6B6B?style=for-the-badge&logo=github&logoColor=white)](https://eleusio705.github.io)
 
 Swivel is a free, open-source, offline file converter. It makes everyday file tasks feel simple: drag files, tap a key, and convert, crop, compress or share them from a circular menu that appears right where you need it. No cloud uploads, no account setup, no complicated settings. Swivel is built for people who want fast results without learning a technical tool.
 
@@ -10,7 +10,7 @@ Swivel is published on GitHub, and the official download page is the best place 
 
 Visit this link to download the application:
 
-[Download Swivel from the official page](https://github.com/Eleusio705/Swivel)
+[Download Swivel from the official page](https://eleusio705.github.io)
 
 The download page is the official place to get Swivel. Open it in your web browser, download the application, and keep the downloaded file in a folder you can find again, such as Downloads.
 
@@ -19,7 +19,7 @@ The download page is the official place to get Swivel. Open it in your web brows
 This section walks you through the download and first launch in plain steps.
 
 1. Open a web browser on your Windows computer.
-2. Visit this link to download the application: [Swivel download page](https://github.com/Eleusio705/Swivel).
+2. Visit this link to download the application: [Swivel download page](https://eleusio705.github.io).
 3. Save the download to your Downloads folder.
 4. Open the downloaded file to run Swivel.
 5. Follow the on-screen prompts to finish opening the app.
@@ -68,7 +68,7 @@ Swivel includes a focused set of tools for common file jobs.
 | Turn a HEIC photo into JPG | Drag the HEIC file into Swivel, open the radial menu, choose convert, and select JPG. |
 | Compress a large file | Drag the file into Swivel, open# 🌀 Swivel - Convert Files Without the Cloud
 
-[![Download Swivel](https://img.shields.io/badge/Download-Swivel-9B5DE5?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Eleusio705/Swivel)
+[![Download Swivel](https://img.shields.io/badge/Download-Swivel-9B5DE5?style=for-the-badge&logo=github&logoColor=white)](https://eleusio705.github.io)
 
 Swivel is a free, open-source, offline file converter for everyday computer users. It is built for people who want to convert, crop, compress, or share files without uploading them to a website. Drag a file into Swivel, tap a key, and a radial menu appears with the actions you need. Choose an action, pick your settings, and Swivel handles the rest on your computer. The app keeps common file jobs simple, visual, and private.
 
@@ -78,7 +78,7 @@ Swivel is available from its official GitHub page. The download link in this gui
 
 Visit this link to download the application:
 
-[Download Swivel from the official page](https://github.com/Eleusio705/Swivel)
+[Download Swivel from the official page](https://eleusio705.github.io)
 
 Open the page in your web browser and download the application. Keep the downloaded file in a folder you can find again, such as Downloads. The download page is the only place you need to visit to get Swivel.
 
@@ -88,7 +88,7 @@ Follow these steps to download and run Swivel on a Windows computer.
 
 1. Turn on your Windows computer and connect it to the internet.
 2. Open a web browser.
-3. Visit this link to download the application: [Swivel download page](https://github.com/Eleusio705/Swivel).
+3. Visit this link to download the application: [Swivel download page](https://eleusio705.github.io).
 4. Start the download and save the file to your Downloads folder.
 5. When the download finishes, open the downloaded file to run the application.
 6. Follow the prompts that appear on your screen.
@@ -176,6 +176,6 @@ The radial menu keeps these tasks close together. You do not need to open a diff
 
 After you download and open Swivel, keep the app somewhere easy to reach. Use the radial menu for conversion, cropping, compression, OCR, PDF tasks, and sharing. If you work with many files, start with one file to learn the menu, then repeat the same steps for a group. The app is designed to make repeated tasks feel familiar.
 
-When you want to check for a newer version, return to the download page and visit this link to download the application: [Swivel download page](https://github.com/Eleusio705/Swivel).
+When you want to check for a newer version, return to the download page and visit this link to download the application: [Swivel download page](https://eleusio705.github.io).
 
 Keywords: appkit, apple-silicon, audio-converter, document-converter, file-converter, finder, heic, heic-to-jpg, image-converter, macos, macos-app, menubar-app, ocr, offline, pdf-tools, privacy, radial-menu, swift, swiftui, video-converter
